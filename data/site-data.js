@@ -287,7 +287,7 @@ window.SITE_DATA = {
    * 직책을 표시하려면 role: '…', roleEn: '…' 를 추가하세요 */
   staff: [
     { id: 'kang-suhyun', name: '강수현', nameEn: 'Suhyun Kang', inst: 'knu', email: '211963@kongju.ac.kr' },
-    { id: 'kim-seohyun', name: '김서현', nameEn: 'Seohyun Kim', inst: 'knu', email: '211961@kongju.ac.kr' }
+    { id: 'kim-seoyeon', name: '김서연', nameEn: 'Seoyeon Kim', inst: 'knu', email: '211961@kongju.ac.kr' }
   ],
 
   /* 3대 연구 분야 */

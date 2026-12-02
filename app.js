@@ -912,6 +912,10 @@
     lightbox.querySelector('[data-lightbox-count]').textContent = `${galleryInsts(g).map((id) => L(INST[id], 'univ')).join(' · ')}${g.date ? ' · ' + g.date : ''}${imgs.length > 1 ? ` · ${lb.img + 1}/${imgs.length}` : ''}`;
     lightbox.querySelector('[data-lightbox-title]').textContent = L(g, 'title');
     lightbox.querySelector('[data-lightbox-body]').textContent = L(g, 'body');
+    // 홍보 기사 링크 (갤러리 항목에 url이 있을 때만)
+    const link = lightbox.querySelector('[data-lightbox-link]');
+    link.hidden = !g.url;
+    if (g.url) { link.href = g.url; link.innerHTML = `${tr('기사 원문 보기', 'Read the article')} ${ICON.ext}`; }
   }
   function openLightbox(i) {
     lastFocus = document.activeElement;

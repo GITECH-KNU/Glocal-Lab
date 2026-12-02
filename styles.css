@@ -713,12 +713,15 @@ button.ext-link { border: 0; cursor: pointer; }
 .mini-pub { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
 .mini-pub span { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lightbox-dialog { position: relative; width: min(1100px, calc(100% - 38px)); height: min(86dvh, 780px); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; animation: lightboxIn var(--normal) both; }
-.lightbox-media { position: relative; background: #03070c; border-radius: var(--radius-lg); overflow: hidden; display: grid; place-items: center; }
+.lightbox-media { position: relative; background: #03070c; border-radius: var(--radius-lg); overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; } /* 칸 크기를 창에 고정해야 세로로 긴 사진(상장 등)도 잘리지 않고 줄어듦 */
 .lightbox-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .lightbox-cap { align-self: end; background: color-mix(in srgb, var(--surface) 96%, transparent); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow); }
 .lightbox-cap span { color: var(--blue); font-weight: 850; letter-spacing: .1em; font-size: 12px; }
 .lightbox-cap h2 { margin: 8px 0; font-size: 24px; letter-spacing: -.04em; line-height: 1.25; }
 .lightbox-cap p { color: var(--text-3); margin: 0; font-size: 14px; }
+.lightbox-cap .lb-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.lightbox-cap .lb-link[hidden] { display: none; }
+.lightbox-cap .lb-link svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.24); background: rgba(4,16,27,.42); color: #fff; font-size: 20px; display: grid; place-items: center; backdrop-filter: blur(7px); }
 .lb-btn.prev { left: 12px; }
 .lb-btn.next { right: 12px; }

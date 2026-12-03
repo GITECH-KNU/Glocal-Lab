@@ -19,7 +19,7 @@
     '연구실 홈페이지': 'Lab website', '교수 소개': 'Faculty profile', '교수 프로필': 'Faculty profile', '연구자 DB': 'Researcher DB', '학과 연구실 소개': 'Department lab page', '연구실 구성원': 'Lab members', '대표 논문 (DOI)': 'Featured paper (DOI)',
     미국: 'USA', 이탈리아: 'Italy', 독일: 'Germany', 영국: 'UK', 홍콩: 'Hong Kong', 중국: 'China', 베트남: 'Vietnam', 인도: 'India',
     '소재/공정': 'Materials / Process', '측정/분석': 'Measurement / Analysis', 시험평가: 'Testing', '전기/전자': 'Electrical / Electronic', '설계/해석': 'Design / Analysis', '실차/시스템': 'Vehicle / System',
-    과제수주: 'New Grant', 편집위원: 'Editorial Board', 국제공동연구: 'Int’l Collaboration',
+    과제수주: 'New Grant', 편집위원: 'Editorial Board', 국제공동연구: 'Int’l Collaboration', 수상: 'Award',
     초청강연: 'Invited talk', 우수논문상: 'Outstanding Paper Award', 우수발표논문상: 'Outstanding Presentation Paper Award', 우수학술발표상: 'Outstanding Presentation Award', 우수논문발표상: 'Outstanding Paper Presentation Award', 최우수논문상: 'Best Paper Award'
   };
   const term = (s) => (lang === 'en' && TERM_EN[s]) || s;
@@ -643,7 +643,7 @@
   function achRecent() {
     const news = D.news.map((n) => {
       const [y, mo] = n.date.split('.');
-      return `<article class="news-card"><div class="date-badge${mo ? '' : ' year-only'}">${mo ? `<small>${esc(y)}</small>${esc(monthLabel(mo))}` : esc(y)}</div><div><span class="type">${esc(term(n.type))}</span><h4>${esc(L(n, 'title'))}</h4><p>${esc(L(n, 'body'))}</p></div></article>`;
+      return `<article class="news-card"><div class="date-badge${mo ? '' : ' year-only'}">${mo ? `<small>${esc(y)}</small>${esc(monthLabel(mo))}` : esc(y)}</div><div><span class="type">${esc(term(n.type))}</span><h4>${esc(L(n, 'title'))}</h4><p>${esc(L(n, 'body'))}</p>${n.url ? `<a class="news-link" href="${esc(n.url)}" target="_blank" rel="noopener">${tr('기사 보기', 'Read article')} ${ICON.ext}</a>` : ''}</div></article>`;
     }).join('');
     const papers = D.recentPapers.map((p) => `<article class="pub-card"><div class="year-badge"><small>${esc(monthLabel(p.date.split('.')[1] || ''))}</small>${esc(p.date.split('.')[0])}</div><div><h4>${esc(p.title || p.journal)}</h4><p>${p.title ? `<i>${esc(p.journal)}</i> · ` : ''}${esc(profGroup(p.who))}</p></div><div class="metric"><b>IF ${p.if}</b><span class="${/Top/.test(p.jcr) && parseFloat(p.jcr.replace(/[^0-9.]/g, '')) <= 10 ? 'top' : ''}">${esc(p.jcr)}</span></div></article>`).join('');
     return `<section class="section"><div class="container stack-lg">

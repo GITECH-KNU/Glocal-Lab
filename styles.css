@@ -576,6 +576,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .news-card .type { font-size: 12px; font-weight: 850; letter-spacing: .08em; color: var(--blue-3); }
 .news-card h4 { margin: 4px 0 6px; font-size: 17px; letter-spacing: -.03em; line-height: 1.4; }
 .news-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.news-card .news-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; color: var(--accent-ink); font-size: 13px; font-weight: 800; }
+.news-card .news-link svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 .pub-list { display: grid; gap: 12px; }
 .pub-card { display: grid; grid-template-columns: 68px minmax(0,1fr) auto; gap: 18px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; box-shadow: var(--shadow-soft); min-width: 0; }
 .year-badge { width: 64px; min-height: 58px; border-radius: var(--radius-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #0b1d2f, #1b638e); color: #fff; font-weight: 900; letter-spacing: -.02em; }

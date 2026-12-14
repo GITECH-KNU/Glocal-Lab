@@ -663,8 +663,7 @@ button.ext-link { border: 0; cursor: pointer; }
 .gallery-past[open] > summary::before { transform: rotate(45deg); }
 .gallery-past > .gallery-grid { margin-top: 20px; }
 .gallery-card .g-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); font-weight: 750; }
-.gallery-card h3 { margin: 6px 0 4px; font-size: 17px; letter-spacing: -.035em; line-height: 1.3; }
-.gallery-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.gallery-card h3 { margin: 6px 0 0; font-size: 17px; letter-spacing: -.035em; line-height: 1.3; }
 
 /* ───────── Contact ───────── */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: stretch; }
@@ -717,7 +716,7 @@ button.ext-link { border: 0; cursor: pointer; }
 .lightbox-dialog { position: relative; width: min(1100px, calc(100% - 38px)); height: min(86dvh, 780px); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; animation: lightboxIn var(--normal) both; }
 .lightbox-media { position: relative; background: #03070c; border-radius: var(--radius-lg); overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; } /* 칸 크기를 창에 고정해야 세로로 긴 사진(상장 등)도 잘리지 않고 줄어듦 */
 .lightbox-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.lightbox-cap { align-self: end; background: color-mix(in srgb, var(--surface) 96%, transparent); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow); }
+.lightbox-cap { align-self: end; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: color-mix(in srgb, var(--surface) 96%, transparent); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow); }
 .lightbox-cap span { color: var(--blue); font-weight: 850; letter-spacing: .1em; font-size: 12px; }
 .lightbox-cap h2 { margin: 8px 0; font-size: 24px; letter-spacing: -.04em; line-height: 1.25; }
 .lightbox-cap p { color: var(--text-3); margin: 0; font-size: 14px; }
@@ -797,6 +796,7 @@ button.ext-link { border: 0; cursor: pointer; }
   .kpi-5 div:first-child { grid-column: 1 / -1; }
   .sub-hero-art { width: 74%; right: -14%; }
   .lightbox-dialog { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) auto; }
+  .lightbox-cap { max-height: 40dvh; padding: 20px; } /* 설명이 길어도 사진 칸이 너무 작아지지 않게 – 넘치면 설명만 스크롤 */
   .footer-grid { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 640px) {
@@ -830,7 +830,6 @@ button.ext-link { border: 0; cursor: pointer; }
   .equip-grid, .cover-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
   .gallery-card .g-body { padding: 12px 14px 14px; }
   .gallery-card h3 { font-size: 15px; }
-  .gallery-card p { display: none; }
   /* 교수 카드: 사진 왼쪽 + 정보 오른쪽 가로형 */
   .prof-card { flex-direction: row; }
   .prof-card .photo-btn { flex: 0 0 112px; }

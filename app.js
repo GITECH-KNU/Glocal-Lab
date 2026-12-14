@@ -816,7 +816,7 @@
     const label = ids.length === D.institutes.length ? tr('합동', 'Joint') : ids.map(instShort).join(' · ');
     return `<span class="chip joint"><span class="dot joint"></span>${esc(label)}</span>`;
   };
-  const galleryCard = (g) => `<button type="button" class="gallery-card" data-gallery="${g.i}"><img src="${esc(g.img)}" alt="${esc(L(g, 'title'))}" loading="lazy"${g.pos ? ` style="object-position: ${esc(g.pos)}"` : ''} /><div class="g-body"><div class="g-meta">${galleryChip(g)}${g.date ? `<span>${esc(g.date)}</span>` : ''}</div><h3>${esc(L(g, 'title'))}</h3><p>${esc(L(g, 'body'))}</p></div></button>`;
+  const galleryCard = (g) => `<button type="button" class="gallery-card" data-gallery="${g.i}"><img src="${esc(g.img)}" alt="${esc(L(g, 'title'))}" loading="lazy"${g.pos ? ` style="object-position: ${esc(g.pos)}"` : ''} /><div class="g-body"><div class="g-meta">${galleryChip(g)}${g.date ? `<span>${esc(g.date)}</span>` : ''}</div><h3>${esc(L(g, 'title'))}</h3></div></button>`; /* 상세 설명(body)은 카드에 안 보이고, 누르면 사진 확대 창에 나옴 */
   function renderGallery() {
     const items = D.gallery.map((g, i) => ({ ...g, i })).filter((g) => galleryHas(g, ui.galleryFilter));
     const recent = items.filter((g) => !galleryPast(g));
